@@ -1,0 +1,39 @@
+function login(){
+    fetch("/login", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            username:user.value,
+            password:pass.value
+        })
+    })
+    .then(r=>r.json())
+    .then(d=>{
+        if(d.success){
+            alert("Login OK");
+            loadOrders();
+        }
+    });
+}
+
+function addProduct(){
+    fetch("/add-product", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({
+            name:name.value,
+            price:price.value,
+            image:image.value
+        })
+    }).then(()=>alert("Added"));
+}
+
+function loadOrders(){
+    fetch("/orders")
+    .then(r=>r.json())
+    .then(data=>{
+        orders.innerHTML = data.map(o =>
+            `<p>${o.product} - ${o.time}</p>`
+        ).join("");
+    });
+}
